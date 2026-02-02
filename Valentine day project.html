@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff5f9e, #ff9a9e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 92%;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 5;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 120px;
+}
+
+button {
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    border-radius: 40px;
+    cursor: pointer;
+    position: absolute;
+    transition: transform 0.25s ease, left 0.4s ease, top 0.4s ease;
+}
+
+#yes {
+    background: #ff2e7a;
+    color: white;
+    left: 20%;
+}
+
+#no {
+    background: white;
+    color: #ff2e7a;
+    left: 55%;
+}
+
+.wiggle {
+    animation: wiggle 0.35s ease;
+}
+
+@keyframes wiggle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+    75% { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.heart {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #ff1e6e;
+    transform: rotate(45deg);
+    animation: floatUp linear infinite;
+    opacity: 0.9;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #ff1e6e;
+    border-radius: 50%;
+}
+
+.heart::before { top: -14px; left: 0; }
+.heart::after { left: -14px; top: 0; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-130vh) rotate(45deg); opacity: 0; }
+}
+
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 14px;
+    animation: fall linear forwards;
+    z-index: 10;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page1">
+    <h1>Do you love me? ❤️</h1>
+    <div class="buttons">
+        <button id="yes">No 🙃</button>
+        <button id="no">Are you sure?</button>
+    </div>
+</div>
+
+<div class="card hidden" id="page2">
+    <h1>Happy Valentine’s Day Abi ❤️</h1>
+    <p>
+        Abi, loving you feels easy, natural, and right.<br><br>
+        On this Valentine’s Day, I just want you to know that you mean more to me than words can explain.
+        I am thankful for you, love you even more.<br><br>
+        <strong>Yours, M ❤️</strong>
+    </p>
+</div>
+
+<script>
+const trickyBtn = document.getElementById("yes");
+const sureBtn = document.getElementById("no");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+const texts = ["Are you sure?", "Really?", "I know you do 😏"];
+let index = 0;
+
+sureBtn.addEventListener("click", () => {
+    sureBtn.classList.remove("wiggle");
+    void sureBtn.offsetWidth;
+    sureBtn.classList.add("wiggle");
+
+    if (index < texts.length - 1) {
+        index++;
+        sureBtn.textContent = texts[index];
+    }
+
+    const x = Math.random() * 70 + "%";
+    const y = Math.random() * 60 + "px";
+    sureBtn.style.left = x;
+    sureBtn.style.top = y;
+});
+
+trickyBtn.addEventListener("click", () => {
+    for (let i = 0; i < 120; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-10px";
+        c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+        c.style.animationDuration = 2 + Math.random() * 2 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+
+    setTimeout(() => {
+        page1.classList.add("hidden");
+        page2.classList.remove("hidden");
+    }, 600);
+});
+
+for (let i = 0; i < 45; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = 6 + Math.random() * 8 + "s";
+    h.style.animationDelay = Math.random() * 6 + "s";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
